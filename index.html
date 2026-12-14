@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160f22">
+<title>For Riaana ♡</title>
+<style>
+  :root { --pink:#ff9fca; --rose:#ff6f9f; --cream:#fff4ec; --muted:#d8c9d8; }
+  * { box-sizing:border-box }
+  html,body { margin:0; min-height:100%; background:#160f22; color:var(--cream); font-family:Georgia,"Times New Roman",serif; }
+  body { overflow:hidden; }
+  .glow { position:fixed; inset:0; pointer-events:none; background:
+    radial-gradient(circle at 15% 20%, #71345d55, transparent 35%),
+    radial-gradient(circle at 85% 75%, #45326e66, transparent 38%),
+    linear-gradient(145deg,#160f22,#24142b 55%,#170f20); }
+  .stars,.hearts { position:fixed; inset:0; overflow:hidden; pointer-events:none; }
+  .star { position:absolute; color:#ffd9ec; opacity:.55; animation:twinkle 3s infinite ease-in-out; }
+  @keyframes twinkle { 50% { opacity:.15; transform:scale(.7) } }
+  .app { position:relative; z-index:1; min-height:100svh; display:flex; flex-direction:column; }
+  header { display:flex; justify-content:space-between; align-items:center; padding:22px clamp(18px,5vw,56px); color:#f5cde0; font:12px Arial,sans-serif; letter-spacing:.18em; text-transform:uppercase; }
+  .progress { height:2px; width:100px; background:#ffffff20; border-radius:9px; overflow:hidden; }
+  .progress span { display:block; height:100%; width:0; background:var(--pink); transition:width .5s; }
+  main { flex:1; display:grid; place-items:center; padding:20px; }
+  .screen { display:none; width:min(760px,100%); text-align:center; animation:enter .65s ease both; }
+  .screen.active { display:block; }
+  @keyframes enter { from { opacity:0; transform:translateY(16px) scale(.99) } to { opacity:1; transform:none } }
+  .eyebrow { color:var(--pink); font:11px Arial,sans-serif; letter-spacing:.28em; text-transform:uppercase; margin-bottom:22px; }
+  h1 { font-size:clamp(42px,8vw,76px); line-height:1.04; font-weight:normal; margin:0 0 20px; }
+  h2 { font-size:clamp(30px,5vw,48px); font-weight:normal; margin:0 0 18px; }
+  p { color:var(--muted); font:clamp(15px,2.2vw,18px)/1.8 Arial,sans-serif; max-width:570px; margin:0 auto 18px; }
+  .script { color:var(--pink); font-style:italic; }
+  .ornament { font-size:36px; color:var(--pink); margin:14px 0 24px; letter-spacing:.25em; }
+  .memory { border:1px solid #ffb6d633; background:#ffffff08; border-radius:22px; padding:clamp(24px,5vw,44px); max-width:600px; margin:26px auto; box-shadow:0 20px 80px #0003; }
+  .memory .number { color:var(--pink); font:11px Arial,sans-serif; letter-spacing:.2em; margin-bottom:16px; }
+  .memory p { margin-bottom:0; }
+  .letter { text-align:left; white-space:pre-line; }
+  .letter p { text-align:left; }
+  .poem { font-size:clamp(22px,4vw,34px); line-height:1.75; color:#ffe2ef; }
+  .buttons { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:30px; }
+  button,.spotify { border:0; border-radius:999px; padding:14px 24px; cursor:pointer; font:14px Arial,sans-serif; transition:.2s; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
+  button:hover,.spotify:hover { transform:translateY(-2px); filter:brightness(1.08); }
+  .primary { background:linear-gradient(120deg,#ff9fca,#ff6f9f); color:#311323; box-shadow:0 8px 30px #ff6f9f33; }
+  .secondary { background:#ffffff10; color:#ffe6f1; border:1px solid #ffffff30; }
+  .spotify { background:#FFBA00; color:#102316; font-weight:bold; }
+  .small { font:12px/1.6 Arial,sans-serif; color:#bdaabd; margin-top:22px; }
+  .choice { min-width:140px; }
+  .answer-area { position:relative; display:flex; justify-content:center; align-items:center; gap:14px; flex-wrap:wrap; min-height:76px; margin-top:28px; }
+  #noButton { position:relative; will-change:transform; transition:transform .16s ease-out; }
+  @media (prefers-reduced-motion:reduce) { #noButton { transition:none; } }
+  .footer { padding:16px; text-align:center; color:#8e7b91; font:11px Arial,sans-serif; letter-spacing:.08em; }
+  .heart { position:absolute; bottom:-30px; color:#ff9fc9; animation:floatUp 7s linear forwards; opacity:.75; }
+  @keyframes floatUp { to { transform:translateY(-110vh) rotate(25deg); opacity:0 } }
+  @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+</style>
+</head>
+<body>
+<div class="glow"></div><div class="stars" id="stars"></div><div class="hearts" id="hearts"></div>
+<div class="app">
+  <header><span>just for you ♡</span><div class="progress"><span id="bar"></span></div><span id="count">01 / 06</span></header>
+  <main>
+    <section class="screen active" data-step="0">
+      <div class="eyebrow"></div>
+      <div class="ornament">✦ ♡ ✦</div>
+      <h1>Hiiiii, <span class="script">Bacha.</span></h1>
+      <p>I made a little something for you.<br> 🌷</p>
+      <div class="buttons"><button type="button" class="primary" onclick="go(1)">Okay, let's see →</button></div>
+    </section>
+
+    <section class="screen" data-step="1">
+      <div class="eyebrow">ur genuinely sweet</div>
+      <h2>Some people make ordinary days feel <span class="script">special.</span></h2>
+      <div class="memory">
+        <div class="number">A LITTLE THOUGHT</div>
+        <p>Firstly I'm glad I had my birthday on 6 Dec...earlier talks ended but my birthday gave me a second chance and I'll always be grateful for it. These few days talking to you was so much fun..the silly banter, cute flirting it was all really amazing and I am looking forward to more days spent together.</p>
+      </div>
+      <p class="small"></p>
+      <div class="buttons"><button type="button" class="secondary" onclick="go(0)">← Back</button><button type="button" class="primary" onclick="go(2)">Next →</button></div>
+    </section>
+
+    <section class="screen" data-step="2">
+      <div class="eyebrow"></div>
+      <h2>Something I wanted to tell you…</h2>
+      <div class="memory letter">
+        <p>Riaana,</p>
+        <p>I don't know the perfect way to say this, so I'll just say it directly.</p>
+        <p>Will you be my gf? (dil emoji, idk how to add)</p>
+        <p>Whatever your answer is, I'm glad I got to tell you. (pls u have to say yes)</p>
+      </div>
+      <div class="answer-area">
+        <button class="primary choice" type="button" onclick="go(3)">Yes! </button>
+        <button class="secondary choice" id="noButton" type="button" onclick="showResponse('Thank you for being honest. I respect your answer, and there is no pressure. ♡')" onpointerenter="playfulNo(event)">No</button>
+      </div>
+      <div id="response" class="small" aria-live="polite"></div>
+    </section>
+
+    <section class="screen" data-step="3">
+      <div class="eyebrow">now that ur my gf (heart in eyes emoji)</div>
+      <div class="ornament"></div>
+      <h2 class="poem">“I can call you babeyyy hahahahah wohooo,<br>
+      andi mandi shandi<br>
+      meri sabse sexy bandi<br>
+      (tu prolly cringe out hori hai but koina this funnn woohoo)</h2>
+      <p class="small"></p>
+      <div class="buttons"><button type="button" class="secondary" onclick="go(2)">← Back</button><button type="button" class="primary" onclick="go(4)">Next →</button></div>
+    </section>
+
+    <section class="screen" data-step="4">
+      <div class="eyebrow">and now… a little celebration</div>
+      <div class="ornament">party party party</div>
+      <h1>Yayyy, <span class="script">Riaana!</span></h1>
+      <h2>Here's to a new little chapter. 💗</h2>
+      <p></p>
+      <div class="buttons">
+        <a class="spotify" id="spotifyLink" href=https://meet.google.com/fbk-ycfv-wye target="_blank" rel="noopener noreferrer">▶ Meet</a>
+        <button type="button" class="secondary" onclick="makeHearts()">Click</button>
+      </div>
+      <p class="small"></p>
+      <div class="buttons"><button type="button" class="secondary" onclick="go(3)">← Back</button></div>
+    </section>
+  </main>
+  <div class="footer"></div>
+</div>
+<script>
+  const screens = [...document.querySelectorAll('.screen')];
+  let current = 0;
+  function go(n) {
+    current = n;
+    screens.forEach((s,i) => s.classList.toggle('active', i === n));
+    document.getElementById('bar').style.width = (n/(screens.length-1)*100)+'%';
+    document.getElementById('count').textContent = String(n+1).padStart(2,'0')+' / '+String(screens.length).padStart(2,'0');
+    if (n === 5) makeHearts();
+    window.scrollTo(0,0);
+  }
+  let noDodges = 0;
+  function playfulNo(event) {
+    const button = document.getElementById('noButton');
+    if (!button || event.pointerType !== 'mouse' || noDodges >= 3) return;
+    noDodges++;
+    const shifts = [[78, -24], [-64, 30], [34, -12]];
+    const [x, y] = shifts[noDodges - 1];
+    button.style.transform = `translate(${x}px, ${y}px)`;
+    if (noDodges === 3) {
+      // It settles after a few playful dodges so the answer remains selectable.
+      button.style.transform = 'translate(0, 0)';
+    }
+  }
+  function showResponse(message) { document.getElementById('response').textContent = message; }
+  function makeHearts() {
+    const layer = document.getElementById('hearts');
+    for (let i=0;i<18;i++) {
+      const el = document.createElement('span');
+      el.className='heart'; el.textContent = ['♡','♥','✦'][Math.floor(Math.random()*3)];
+      el.style.left = Math.random()*100+'%';
+      el.style.fontSize = (14+Math.random()*22)+'px';
+      el.style.animationDuration = (5+Math.random()*5)+'s';
+      layer.appendChild(el);
+      setTimeout(()=>el.remove(),10500);
+    }
+  }
+  const stars = document.getElementById('stars');
+  for(let i=0;i<45;i++) {
+    const s=document.createElement('span'); s.className='star'; s.textContent='✦';
+    s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*100+'%';
+    s.style.fontSize=(7+Math.random()*9)+'px'; s.style.animationDelay=Math.random()*3+'s';
+    stars.appendChild(s);
+  }
+</script>
+</body>
+</html>
